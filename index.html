@@ -553,8 +553,13 @@ let S={cfg:{bud:{}},assets:[],debts:[],tx:{}},sample=false,view='tong-quan',mon=
 const isOpen=k=>ui.def!==ui.ex.includes(k);const saveUi=()=>{try{localStorage.setItem('tccn-ui',JSON.stringify(ui))}catch(e){}};
 /* ---------- tính toán ---------- */
 function aVal(a){if(a.t==='tk'){const end=addM(a.start,+a.term||0),d=Math.max(0,Math.min(days(a.start,today()),+a.term?days(a.start,end):1e9));return a.cost*(1+(+a.rate||0)/100*d/365)}
- if(a.t==='vang'||a.t==='ck')return (+a.qty||0)*(+a.now||0);return +a.value||0}
-function aCost(a){return a.t==='vang'||a.t==='ck'?(+a.qty||0)*(+a.buy||0):+a.cost||0}
+ if(a.t==='vang'||a.t==='ck')return (+a.qty||0)*(+a.now||0);return (+a.value||0)+svAdd(a)}
+function aCost(a){return a.t==='vang'||a.t==='ck'?(+a.qty||0)*(+a.buy||0):(+a.cost||0)+svAdd(a)}
+/* v2.15: từ 01/01/2027, mỗi khoản gửi tiết kiệm ghi ở Thu chi tự cộng vào một tài khoản Tiền mặt & tài khoản */
+const SVF='2027-01-01';
+function svTarget(){const T=S.assets.filter(a=>a.t==='tm');return T.find(a=>a.svl)||(T.length===1&&T[0].svl!==false?T[0]:null)}
+function svSum(){let s=0;for(const m in S.tx)if(m>=SVF.slice(0,7))for(const t of S.tx[m]||[])if(t.k==='chi'&&t.d>=SVF&&isSave(t))s+=+t.a;return s}
+function svAdd(a){if(a.t!=='tm')return 0;const g=svTarget();return g&&g.id===a.id?svSum():0}
 const paidG=d=>(d.pays||[]).reduce((s,p)=>s+(+p.g||0),0);
 const rem=d=>Math.max(0,(+d.amt||0)-paidG(d));
 function nextPay(d){const r=rem(d);if(r<=0)return null;const k=(d.pays||[]).length+1,i=(+d.rate||0)/1200,n=+d.months||0,due=n&&d.start?addM(d.start,k):null;const lai=r*i;let g;
@@ -644,7 +649,7 @@ function pickList(){const k=E.k,L=cl(k),qq=nrm(q.trim());let h='';
  return h||'<div class="empty" style="padding:12px">Không tìm thấy hạng mục nào. Bấm biểu tượng bút ở trên để thêm.</div>'}
 function saveEntry(){const a=money(E.a),err=m=>{$('e-err').textContent=m};if(!(a>0)){err('Số tiền chưa đúng. Ví dụ: 150k, 2,5tr, 1.200.000');$('e-amt').focus();return}if(!E.c){err('Hãy chọn hạng mục.');return}
  const old=E.old,t={id:old?old.id:uid(),k:E.k,a,c:E.c,d:E.d||today(),n:E.n.trim(),ts:old?old.ts:Date.now()};if(E.s)t.s=E.s;txType=E.k;
- mut(()=>{if(old){const om=old.d.slice(0,7);S.tx[om]=(S.tx[om]||[]).filter(x=>x.id!==old.id);mark('tx-'+om)}addTx(t)});mon=t.d.slice(0,7);closeEntry();renderAll();toast(old?'Đã lưu thay đổi':'Đã thêm '+(t.k==='thu'?'khoản thu ':'khoản chi ')+full(a))}
+ mut(()=>{if(old){const om=old.d.slice(0,7);S.tx[om]=(S.tx[om]||[]).filter(x=>x.id!==old.id);mark('tx-'+om)}addTx(t)});mon=t.d.slice(0,7);closeEntry();renderAll();{const g=svTarget(),sv=t.k==='chi'&&t.d>=SVF&&isSave(t)&&g;toast((old?'Đã lưu thay đổi':'Đã thêm '+(t.k==='thu'?'khoản thu ':'khoản chi ')+full(a))+(sv?'. Số dư '+g.name+' tự cập nhật':''))}}
 
 const TYI={tk:'🏦',vang:'🪙',bds:'🏢',ck:'📈',tm:'💵',khac:'🧩'};
 function editCats(fn,...ids){mut(()=>{S.cfg.cats=S.cfg.cats||defCats();return fn(S.cfg.cats[edK])},'cfg',...ids)}
@@ -679,7 +684,7 @@ function rDau(){const T=totals();$('p-val').textContent=sh(T.inv);$('p-cost').te
   for(const a of L){const c=aCost(a),vv=aVal(a),p=vv-c;h+=`<div class="as"><span><b>${esc(a.name)}</b><small>${esc(detail(a))}</small></span><span class="num c2">${sh(c)}</span><span class="num c3"><b>${sh(vv)}</b></span><span class="num ${p<0?'neg':p>0?'pos':''}">${sgn(p)}${c?`<small>${(p/c*100).toLocaleString('vi-VN',{maximumFractionDigits:1})}%</small>`:''}</span><span class="act"><button class="ib" data-ea="${esc(a.id)}">Sửa</button><button class="ib" data-da="${esc(a.id)}">Xóa</button></span></div>`}h+='</div>'}
  $('as-list').innerHTML=h||'<div class="empty">Chưa có tài sản nào. Bấm <b>Thêm tài sản</b> để ghi sổ tiết kiệm, vàng, nhà đất, cổ phiếu…</div>'}
 function detail(a){if(a.t==='tk'){const e=+a.term?addM(a.start,+a.term):'';return `${(+a.rate).toLocaleString('vi-VN')}%/năm, gửi ${dmy(a.start)}${e?', '+a.term+' tháng, đáo hạn '+dmy(e)+(days(today(),e)<0?' (đã đáo hạn)':''):', không kỳ hạn'}`}
- if(a.t==='vang')return `${(+a.qty).toLocaleString('vi-VN')} chỉ, mua ${sh(a.buy)}/chỉ, giá nay ${sh(a.now)}/chỉ`;if(a.t==='ck')return `${(+a.qty).toLocaleString('vi-VN')} cp, giá vốn ${sh(a.buy)}, giá nay ${sh(a.now)}`;return (a.date?'Từ '+dmy(a.date):'')+(a.note?(a.date?'. ':'')+a.note:'')}
+ if(a.t==='vang')return `${(+a.qty).toLocaleString('vi-VN')} chỉ, mua ${sh(a.buy)}/chỉ, giá nay ${sh(a.now)}/chỉ`;if(a.t==='ck')return `${(+a.qty).toLocaleString('vi-VN')} cp, giá vốn ${sh(a.buy)}, giá nay ${sh(a.now)}`;let r=(a.date?'Từ '+dmy(a.date):'')+(a.note?(a.date?'. ':'')+a.note:'');if(a.t==='tm'){const g=svTarget();if(g&&g.id===a.id){const x=svSum();r+=(r?'. ':'')+(x?'Số dư gốc '+sh(+a.cost||0)+' + '+sh(x)+' gửi tiết kiệm tự cộng':'Tự cộng tiền gửi tiết kiệm từ 01/01/2027')}}return r}
 function rNo(){const T=totals(),t=today();let m=0;for(const d of S.debts){const n=nextPay(d);if(d.dir!=='lend'&&n&&n.due&&days(t,n.due)<=30)m+=n.g+n.lai}
  $('d-owe').textContent=sh(T.owe);$('d-lent').textContent=sh(T.lent);$('d-month').textContent=sh(m);
  $('d-list').innerHTML=S.debts.length?S.debts.slice().sort((a,b)=>(a.dir==='lend')-(b.dir==='lend')||rem(b)-rem(a)).map(d=>{const r=rem(d),n=nextPay(d),pc=d.amt?Math.min(100,paidG(d)/d.amt*100):0;
@@ -696,14 +701,15 @@ const fv=id=>($(id)||{}).value||'';
 const inp=(id,l,v,ph,t)=>`<label${t==='hide'?` id="w-${id}"`:''}>${l}<input id="${id}" value="${esc(v??'')}" ${t==='date'?'type="date"':'inputmode="decimal"'} placeholder="${esc(ph||'')}" autocomplete="off"></label>`;
 const txt=(id,l,v,ph)=>`<label>${l}<input id="${id}" value="${esc(v??'')}" placeholder="${esc(ph||'')}" autocomplete="off"></label>`;
 const sel=(id,l,opts,v)=>`<label>${l}<select id="${id}">${opts.map(o=>`<option value="${esc(o[0])}"${o[0]===v?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`;
+function svBox(e){const g=svTarget(),on=e.id?(g&&g.id===e.id):!S.assets.some(a=>a.t==='tm'),x=svSum();return `<div style="display:flex;align-items:flex-start;gap:10px;grid-column:1/-1;font-size:14px"><input type="checkbox" id="a-svl"${on?' checked':''} style="width:20px;height:20px;min-height:20px;margin-top:2px;flex:none"><label for="a-svl" style="display:block;color:var(--ink)">Tự cộng các khoản <b>gửi tiết kiệm</b> ghi ở Thu chi (từ 01/01/2027) vào tài khoản này${x&&on?` <small style="display:block;color:var(--mut)">Đang cộng thêm ${esc(full(x))}; số dư hiện tại = số dư gốc + ${esc(sh(x))}.</small>`:''}<small style="display:block;color:var(--mut)">Chỉ một tài khoản được chọn; sửa hoặc xóa khoản gửi tiết kiệm thì số dư tự đổi theo.</small></label></div>`}
 function asDlg(a){const e=a||{t:'tk',start:today()};const fields=t=>{const m=fz;if(t==='tk')return txt('a-name','Ngân hàng / sổ',e.name,'vd Vietcombank sổ 6 tháng')+inp('a-cost','Số tiền gửi',m(e.cost),'vd 200tr')+inp('a-rate','Lãi suất %/năm',e.rate,'vd 5,2')+inp('a-start','Ngày gửi',e.start||today(),'','date')+inp('a-term','Kỳ hạn (tháng, 0 = không kỳ hạn)',e.term??6,'vd 6');
   if(t==='vang'||t==='ck')return txt('a-name',t==='vang'?'Loại vàng':'Mã cổ phiếu / tên',e.name,t==='vang'?'vd Vàng miếng SJC':'vd FPT')+inp('a-qty',t==='vang'?'Số chỉ (1 lượng = 10 chỉ)':'Số cổ phiếu',e.qty,t==='vang'?'vd 20':'vd 1000')+inp('a-buy',t==='vang'?'Giá mua bình quân / chỉ':'Giá vốn / cổ phiếu',m(e.buy),t==='vang'?'vd 8,2tr':'vd 98k')+inp('a-now',t==='vang'?'Giá bán ra hiện tại / chỉ':'Giá hiện tại / cổ phiếu',m(e.now),t==='vang'?'vd 15,3tr':'vd 120k');
-  return txt('a-name','Tên tài sản',e.name,t==='bds'?'vd Căn hộ Q7':t==='tm'?'vd TK thanh toán Techcombank':'vd Quỹ mở VESAF')+inp('a-cost',t==='tm'?'Số dư':'Vốn bỏ ra',m(e.cost),'vd 1,2 tỷ')+(t==='tm'?'':inp('a-value','Giá trị ước tính hiện tại',m(e.value),'vd 1,5 tỷ'))+inp('a-date','Ngày mua / mở',e.date||'','','date')+txt('a-note','Ghi chú',e.note,'')};
+  return txt('a-name','Tên tài sản',e.name,t==='bds'?'vd Căn hộ Q7':t==='tm'?'vd TK thanh toán Techcombank':'vd Quỹ mở VESAF')+inp('a-cost',t==='tm'?'Số dư gốc':'Vốn bỏ ra',m(e.cost),'vd 1,2 tỷ')+(t==='tm'?svBox(e):inp('a-value','Giá trị ước tính hiện tại',m(e.value),'vd 1,5 tỷ'))+inp('a-date','Ngày mua / mở',e.date||'','','date')+txt('a-note','Ghi chú',e.note,'')};
  dlg(a?'Sửa tài sản':'Thêm tài sản',sel('a-t','Loại tài sản',Object.entries(TY).map(([k,v])=>[k,v[0]]),e.t)+'<div id="a-fl" style="display:contents">'+fields(e.t)+'</div>',()=>{const t=fv('a-t'),o={id:e.id||uid(),t,name:fv('a-name').trim()};if(!o.name)return 'Hãy nhập tên tài sản.';
   if(t==='tk'){o.cost=money(fv('a-cost'));o.rate=num(fv('a-rate'));o.start=fv('a-start')||today();o.term=Math.max(0,Math.round(num(fv('a-term'))));if(!(o.cost>0))return 'Số tiền gửi chưa đúng.'}
   else if(t==='vang'||t==='ck'){o.qty=num(fv('a-qty'));o.buy=money(fv('a-buy'));o.now=money(fv('a-now'));if(!(o.qty>0)||!(o.buy>=0))return 'Số lượng hoặc giá mua chưa đúng.';if(!(o.now>=0))o.now=o.buy}
-  else{o.cost=money(fv('a-cost'));o.value=t==='tm'?o.cost:money(fv('a-value'));o.date=fv('a-date');o.note=fv('a-note').trim();if(!(o.cost>=0))return 'Số tiền chưa đúng.';if(!(o.value>=0))o.value=o.cost}
-  mut(()=>{const i=S.assets.findIndex(x=>x.id===o.id);i<0?S.assets.push(o):S.assets[i]=o},'port');toast(a?'Đã sửa tài sản':'Đã thêm tài sản')});
+  else{o.cost=money(fv('a-cost'));o.value=t==='tm'?o.cost:money(fv('a-value'));if(t==='tm')o.svl=!!($('a-svl')&&$('a-svl').checked);o.date=fv('a-date');o.note=fv('a-note').trim();if(!(o.cost>=0))return 'Số tiền chưa đúng.';if(!(o.value>=0))o.value=o.cost}
+  mut(()=>{if(o.svl)for(const x of S.assets)if(x.t==='tm'&&x.id!==o.id)x.svl=false;const i=S.assets.findIndex(x=>x.id===o.id);i<0?S.assets.push(o):S.assets[i]=o},'port');toast(a?'Đã sửa tài sản':'Đã thêm tài sản')});
  $('a-t').onchange=()=>{e.t=$('a-t').value;$('a-fl').innerHTML=fields(e.t)}}
 function dDlg(d){const e=d||{dir:'owe',kind:DK[0],m:'ann',start:today(),months:12};const m=fz;
  dlg(d?'Sửa khoản nợ':'Thêm khoản nợ',sel('d-dir','Chiều',[['owe','Mình nợ người khác'],['lend','Người khác nợ mình']],e.dir)+txt('d-name','Tên khoản',e.name,'vd Vay mua nhà BIDV')+sel('d-kind','Loại',DK.map(x=>[x,x]),e.kind)+inp('d-amt','Số tiền gốc',m(e.amt),'vd 500tr')+inp('d-rate','Lãi suất %/năm (0 nếu không lãi)',e.rate??0,'vd 9,5')+inp('d-start','Ngày bắt đầu',e.start,'','date')+inp('d-months','Số tháng (0 = không kỳ hạn)',e.months,'vd 120')+sel('d-m','Cách trả',Object.entries(DM),e.m),()=>{
