@@ -354,6 +354,13 @@ textarea{min-height:90px;font-size:13px}
 .hscmp{font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--pri) 8%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 12px;line-height:1.5}
 .hsm{margin:12px 0 4px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut)}
 .hsx{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.bxf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin:4px 0 10px}
+.bxf label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.bxf select{min-height:42px;border:1px solid var(--ln);border-radius:10px;padding:6px 10px;background:var(--soft);color:var(--ink);font:inherit;font-size:15px}
+.bxs{font-size:13px;color:var(--mut);margin:0 0 6px}.bxs b{color:var(--ink)}
+.tpl .fq{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mut);font-size:12px;font-weight:600}
+.tpl .fq.r1{background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg)}
+.bxmore{margin-top:8px}
 .bxl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 12px;margin-top:8px}
 .bxl label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}
 .bxl input{width:18px;height:18px;min-height:18px}
@@ -451,7 +458,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
  <div class="card" id="svc"><div class="ch"><h2>Tiết kiệm</h2><div class="lg"><span><i style="background:var(--pri)"></i>Gửi tiết kiệm</span></div></div><p class="st" style="margin:-6px 0 10px">Tiền gửi tiết kiệm được tính là để dành, không nằm trong phân tích chi theo hạng mục.</p><div class="kpis" id="sv-k"></div><div class="fig" id="f-s" style="height:220px;margin-top:12px"></div><details><summary>Xem bảng số liệu</summary><div class="scroll" id="t-s"></div></details></div>
  <div class="cols"><div><div class="card"><div class="ch"><h2>Chi theo nhóm</h2><span class="st">% trên tổng chi tiêu, không tính tiết kiệm</span></div><div id="f-g"></div></div></div>
   <div><div class="card"><div class="ch"><h2>Thu theo nguồn</h2><span class="st">% trên tổng thu</span></div><div id="f-i"></div></div>
-  <div class="card"><div class="ch"><h2>Các khoản chi lớn bất thường</h2></div><p class="st" style="margin:-6px 0 8px" id="f-top-n">Không tính gửi tiết kiệm và các khoản sinh hoạt phí định kỳ hằng tháng. Chạm vào khoản chi để xem lịch sử hạng mục đó.</p><div id="f-top"></div><details style="margin-top:10px" id="f-bx"><summary>Chọn các khoản định kỳ cần loại trừ</summary><p class="st" style="margin:6px 0 0">Đánh dấu các hạng mục là sinh hoạt phí cố định hằng tháng (tiền nhà, điện, chu cấp con cái…). Các hạng mục này không bị coi là chi lớn bất thường.</p><div class="bxl" id="f-bxl"></div></details></div></div></div>
+  <div class="card"><div class="ch"><h2>Các khoản chi lớn bất thường</h2></div><p class="st" style="margin:-6px 0 8px" id="f-top-n">Các khoản chi trên 1 triệu, không tính gửi tiết kiệm và các khoản sinh hoạt phí định kỳ hằng tháng. Nhãn "n lần" là số khoản trên 1 triệu của cùng hạng mục trong khoảng thời gian đã chọn; "1 lần" là khoản bất thường nhất. Chạm vào khoản chi để xem lịch sử hạng mục đó.</p>
+<div class="bxf" id="bx-f"><label>Thời gian<select id="bx-t"><option value="p">Như đầu trang</option><option value="1m">Tháng này</option><option value="3m">3 tháng gần nhất</option><option value="6m">6 tháng gần nhất</option><option value="12m">12 tháng gần nhất</option><option value="y">Năm nay</option><option value="all">Tất cả</option></select></label>
+<label>Số tiền đã chi<select id="bx-a"><option value="1">Trên 1 triệu</option><option value="1-2">1 – 2 triệu</option><option value="2-5">2 – 5 triệu</option><option value="5-10">5 – 10 triệu</option><option value="10">Trên 10 triệu</option></select></label>
+<label>Tần suất chi<select id="bx-q"><option value="all">Tất cả</option><option value="1">Chỉ 1 lần</option><option value="2-3">2 – 3 lần</option><option value="4">Từ 4 lần trở lên</option></select></label>
+<label>Sắp xếp<select id="bx-o"><option value="a">Tiền lớn nhất</option><option value="d">Mới nhất</option><option value="q">Lặp lại nhiều nhất</option></select></label></div>
+<p class="bxs" id="bx-s"></p><div id="f-top"></div><details style="margin-top:10px" id="f-bx"><summary>Chọn các khoản định kỳ cần loại trừ</summary><p class="st" style="margin:6px 0 0">Đánh dấu các hạng mục là sinh hoạt phí cố định hằng tháng (tiền nhà, điện, chu cấp con cái…). Các hạng mục này không bị coi là chi lớn bất thường.</p><div class="bxl" id="f-bxl"></div></details></div></div></div>
  <div class="card"><div class="ch"><h2>Chi theo hạng mục nhỏ</h2><span class="st">so sánh tất cả hạng mục nhỏ, không tính tiết kiệm</span></div><p class="st" style="margin:-6px 0 8px">Xếp hạng từ lớn đến nhỏ. % là tỷ lệ trên tổng chi tiêu của giai đoạn. Chạm vào một hạng mục để xem lịch sử ghi chép và so sánh chi tiết.</p><div class="sct" id="f-sc"></div></div>
  <div class="card"><div class="ch"><h2>Nhóm chi qua từng tháng</h2></div><p class="st" style="margin:-6px 0 8px">Ô càng đậm là tháng đó chi cho nhóm càng nhiều (không tính gửi tiết kiệm). Chạm vào ô để xem số tiền.</p><div class="scroll" id="f-h"></div></div>
 </section>
@@ -815,7 +827,22 @@ const REC_RE=/tiền nhà|thuê nhà|^điện$|^nước|chu cấp|phí dịch v�
 function subList(){const o=[];for(const g of cl('chi')){if(g.n==='Ngân hàng')continue;if(!g.s.length)o.push(g.n+'\u0001');for(const x of g.s)if(!/tiết kiệm|đầu tư/i.test(x))o.push(g.n+'\u0001'+x)}const seen=new Set(o);for(const m in S.tx)for(const t of S.tx[m]||[])if(t.k==='chi'&&!isSave(t)){const k=t.c+'\u0001'+(t.s||'');if(!seen.has(k)){seen.add(k);o.push(k)}}return o}
 function recSet(){if(Array.isArray(S.cfg.bigx))return new Set(S.cfg.bigx);return new Set(subList().filter(k=>{const[c,s]=k.split('\u0001');return REC_RE.test(s||'')||(!s&&REC_RE.test(c))}))}
 const isRec=(t,st)=>(st||recSet()).has(t.c+'\u0001'+(t.s||''));
-let BC=null,repMs=null;
+let BC=null,repMs=null,BXL=[],BXP=[],BXN=30;
+/* v2.9: Các khoản chi lớn bất thường: khoản > 1 triệu, lọc theo thời gian, số tiền, tần suất */
+let bxF={t:'p',a:'1',q:'all',o:'a'};try{const v=JSON.parse(localStorage.getItem('tccn-bx')||'null');if(v&&typeof v==='object')bxF={...bxF,...v}}catch(e){}
+function bxMs(){const cur=today().slice(0,7),k=bxF.t;if(k==='p')return BXP;if(k==='all')return null;const a=k==='1m'?cur:k==='3m'?mAdd(cur,-2):k==='6m'?mAdd(cur,-5):k==='12m'?mAdd(cur,-11):cur.slice(0,4)+'-01';return mRange(a,cur)}
+function rBx(){for(const[id,k]of[['bx-t','t'],['bx-a','a'],['bx-q','q'],['bx-o','o']])$(id).value=bxF[k];
+ const ms=bxMs(),RX=recSet(),inT=t=>!ms||ms.includes(t.d.slice(0,7));const base=BXL.filter(t=>t.k==='chi'&&+t.a>1e6&&!isSave(t)&&!isRec(t,RX)&&inT(t));
+ const fq={};for(const t of base){const k=t.c+'\u0001'+(t.s||'');fq[k]=(fq[k]||0)+1}const F=t=>fq[t.c+'\u0001'+(t.s||'')];
+ const[lo,hi]=bxF.a.includes('-')?bxF.a.split('-').map(x=>+x*1e6):[+bxF.a*1e6,Infinity];
+ let L=base.filter(t=>+t.a>lo&&+t.a<=hi);
+ if(bxF.q==='1')L=L.filter(t=>F(t)===1);else if(bxF.q==='2-3')L=L.filter(t=>F(t)>=2&&F(t)<=3);else if(bxF.q==='4')L=L.filter(t=>F(t)>=4);
+ L.sort(bxF.o==='d'?(a,b)=>b.d.localeCompare(a.d)||b.a-a.a:bxF.o==='q'?(a,b)=>F(b)-F(a)||b.a-a.a:(a,b)=>b.a-a.a||b.d.localeCompare(a.d));
+ const tot=L.reduce((x,t)=>x+ +t.a,0),rg=!ms?'toàn bộ thời gian':ms.length===1?mLabL(ms[0]).toLowerCase():mLab(ms[0]).replace('/','/20')+' – '+mLab(ms[ms.length-1]).replace('/','/20');
+ $('bx-s').innerHTML=L.length?`<b>${L.length} khoản</b> · tổng <b>${esc(full(tot))}</b> · ${esc(rg)}`:'';
+ const sh2=L.slice(0,BXN);$('f-top').innerHTML=L.length?'<div class="tpl">'+sh2.map(t=>{const f=F(t);return `<button type="button" data-hs="${esc('chi\u0001'+t.c+'\u0001'+(t.s||''))}"><span>${esc(t.s||t.c)}<span class="fq${f===1?' r1':''}">${f===1?'1 lần':f+' lần'}</span></span><b>${esc(full(+t.a))}</b><small>${esc(dmy(t.d))} · ${esc(t.c)}${t.n?' · '+esc(t.n):''}</small></button>`}).join('')+'</div>'+(L.length>BXN?`<button type="button" class="btn sm bxmore" id="bx-more">Xem thêm ${Math.min(30,L.length-BXN)} khoản (còn ${L.length-BXN})</button>`:''):'<p class="st">Không có khoản chi nào khớp bộ lọc. Thử chọn thời gian dài hơn hoặc mức tiền khác.</p>';
+ const mb=$('bx-more');if(mb)mb.onclick=()=>{BXN+=30;rBx()}}
+for(const[id,k]of[['bx-t','t'],['bx-a','a'],['bx-q','q'],['bx-o','o']])$(id).addEventListener('change',e=>{bxF[k]=e.target.value;BXN=30;try{localStorage.setItem('tccn-bx',JSON.stringify(bxF))}catch(x){}rBx()});
 /* v2.7: lịch sử ghi chép của một hạng mục nhỏ */
 function histDlg(k,c,s,ms0,allT){const inMs=t=>!ms0||allT||ms0.includes(t.d.slice(0,7));const L0=txAll().filter(t=>t.k===k&&(k!=='chi'||!isSave(t)||(t.c===c&&(t.s||'')===s)));
  const mine=L0.filter(t=>t.c===c&&(t.s||'')===s&&inMs(t)).sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0));
@@ -882,7 +909,7 @@ function rBao(){const L=txAll(),P=period(L),ms=P.ms,M=agg(L,ms);for(const b of $
  $('t-m').innerHTML=tr(['Tháng','Thu','Chi','Chênh lệch'],ms.map(m=>[mLabL(m),full(M[m].thu),full(M[m].chi),full(M[m].thu-M[m].chi)]));$('t-b').innerHTML=tr(['Cuối tháng','Số dư'],ms.map(m=>[mLabL(m),full(B[m])]));$('t-s').innerHTML=tr(['Tháng','Gửi tiết kiệm','Cộng dồn'],ms.map(m=>[mLabL(m),full(M[m].sv),full(C[m])]));
  const grp=k2=>{const by={};for(const t of inP)if(t.k===k2&&!isSave(t))by[t.c]=(by[t.c]||0)+ +t.a;return Object.entries(by).map(([n2,v])=>({n:n2,v,ic:gIc(k2,n2),col:gCol(k2,n2)})).sort((a,b)=>b.v-a.v)};
  $('f-g').innerHTML=hrows(grp('chi'),chi-sv,'var(--neg)')+(sv?`<p class="st" style="margin:10px 0 0">Đã loại ${esc(full(sv))} gửi tiết kiệm (để dành, không phải chi tiêu). Tổng chi tiêu: ${esc(full(chi-sv))}.</p>`:'');$('f-i').innerHTML=hrows(grp('thu'),thu,'var(--pos)');
- const RX=recSet(),top=inP.filter(t=>t.k==='chi'&&!isSave(t)&&!isRec(t,RX)).sort((a,b)=>b.a-a.a).slice(0,10);$('f-top').innerHTML=top.length?'<div class="tpl">'+top.map(t=>`<button type="button" data-hs="${esc('chi\u0001'+t.c+'\u0001'+(t.s||''))}"><span>${esc(t.s||t.c)}</span><b>${esc(full(+t.a))}</b><small>${esc(t.d.slice(8,10)+'/'+t.d.slice(5,7)+'/'+t.d.slice(0,4))} · ${esc(t.c)}${t.n?' · '+esc(t.n):''}</small></button>`).join('')+'</div>':'<p class="st">Không có khoản chi bất thường nào.</p>';
+ const RX=recSet();BXL=L;BXP=ms;rBx();
  const rx=RX,allS=subList();$('f-bxl').innerHTML=allS.map(x=>`<label><input type="checkbox" data-bx="${esc(x)}"${rx.has(x)?' checked':''}> ${esc(x.replace('\u0001',' › ').replace(/ › $/,''))}</label>`).join('');$('f-bx').querySelector('summary').textContent='Chọn các khoản định kỳ cần loại trừ ('+[...rx].filter(x=>allS.includes(x)).length+' hạng mục đang loại trừ)';
  // chi theo hạng mục nhỏ
  const SC={};for(const t of inP){if(t.k!=='chi'||isSave(t))continue;const key=t.c+'\u0001'+(t.s||'');const o=SC[key]=SC[key]||{c:t.c,s:t.s||'',v:0,n:0};o.v+=+t.a;o.n++}
