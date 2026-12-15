@@ -336,6 +336,8 @@ textarea{min-height:90px;font-size:13px}
 .tpl button small{color:var(--mut);grid-column:1/-1}
 .rs[data-hs]{cursor:pointer;font:inherit;color:inherit}
 .rs[data-hs]:hover,.sct button:hover,.tpl button:hover{background:var(--soft)}
+/* v2.18: bản sao tự động */
+.abk{display:grid;gap:6px}.abk-r{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:10px 12px}.abk-r small{display:block;color:var(--mut)}
 /* v2.17: Bảng tính */
 .bt-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
 .bt-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:0;background:var(--soft);border-radius:14px;padding:12px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
@@ -422,11 +424,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap hb"><div><h1>Tài chính cá nhân</h1><div class="st" id="status">Đang mở…</div></div><div class="hbtn"><button class="btn ghost sm" id="app-btn" hidden>Cài thành app</button><a class="icb" href="#bang-tinh" aria-label="Bảng tính" title="Bảng tính"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6.5" x2="16" y2="6.5"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="14.5" x2="8.01" y2="14.5"/><line x1="12" y1="14.5" x2="12.01" y2="14.5"/><line x1="16" y1="14.5" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg></a><a class="icb" href="#sao-luu" aria-label="Sao lưu dữ liệu" title="Sao lưu"><svg class="i" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></a></div></div></header>
+<header class="top"><div class="wrap hb"><div><h1>Tài chính cá nhân</h1><div class="st" id="status">Bản 2.18 · Đang mở…</div></div><div class="hbtn"><button class="btn ghost sm" id="app-btn" hidden>Cài thành app</button><a class="icb" href="#bang-tinh" aria-label="Bảng tính" title="Bảng tính"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6.5" x2="16" y2="6.5"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="14.5" x2="8.01" y2="14.5"/><line x1="12" y1="14.5" x2="12.01" y2="14.5"/><line x1="16" y1="14.5" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg></a><a class="icb" href="#sao-luu" aria-label="Sao lưu dữ liệu" title="Sao lưu"><svg class="i" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></a></div></div></header>
 <div class="wrap main">
 <div class="offbar" id="offbar" hidden role="status"><svg class="i" viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.7 11.1A11 11 0 0 1 19 12.6"/><path d="M5 12.6a11 11 0 0 1 5.2-2.5"/><path d="M10.7 5A16 16 0 0 1 22.6 9"/><path d="M1.4 9a16 16 0 0 1 4.4-2.7"/><path d="M8.5 16.1a6 6 0 0 1 7 0"/><line x1="12" y1="20" x2="12" y2="20"/></svg><div id="offtxt"></div></div>
 <div class="moved" id="moved" hidden><div class="box"><h2>📱 App đã chuyển sang Claude</h2><p>Để mọi máy (máy tính, điện thoại, máy tính bảng) dùng <b>chung một dữ liệu</b>, từ nay anh mở app bằng link trên Claude. Bản cài này <b>không còn dùng để ghi chép</b>.</p><p id="moved-n"></p><a class="btn pri" id="moved-go" href="https://claude.ai/artifact/7Lni7d5TYGaNad2UJGK6aT" target="_blank" rel="noopener">Mở app trên Claude</a><button class="btn" id="moved-copy">Chép dữ liệu máy này</button><button class="btn sm" id="moved-x">Chỉ xem dữ liệu cũ</button></div></div>
 <div class="banner" id="loc-note" hidden><span><b>Bản này chỉ để xem dữ liệu cũ.</b> Ghi chép mới hãy dùng <a href="https://claude.ai/artifact/7Lni7d5TYGaNad2UJGK6aT" target="_blank" rel="noopener">app trên Claude</a> để mọi máy dùng chung dữ liệu.</span><button class="btn sm" id="loc-ok">Chép dữ liệu máy này</button></div>
+<div class="banner" id="wait" hidden><span id="wait-t"></span></div>
 <div class="banner" id="sample" hidden><span><b>Chưa có dữ liệu.</b> Bấm nút + để ghi khoản đầu tiên, hoặc nhập sổ thu chi từ file Excel.</span><button class="btn sm" id="clr-sample">Nhập từ Excel</button></div>
 
 <section id="v-tong-quan" style="display:grid;gap:16px">
@@ -524,6 +527,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
  <textarea id="bk-in" placeholder="Dán bản sao lưu vào đây"></textarea>
  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bk-load">Khôi phục (thay toàn bộ)</button><button class="btn pri" id="bk-merge">Gộp vào dữ liệu hiện tại</button><span class="st" id="bk-msg"></span></div>
  <p class="lab" style="margin:8px 0 0"><b>Gộp</b> giữ nguyên dữ liệu đang có và thêm vào các khoản, tài sản, khoản nợ, hạng mục từ bản dán; mục nào trùng thì lấy theo bản dán. Dùng để chuyển dữ liệu giữa các máy hoặc tài khoản.</p></div>
+ <div class="card" style="max-width:760px;margin-top:16px" id="abkc"><h2 style="margin-bottom:6px">Bản sao tự động</h2>
+ <p style="margin-top:0">Mỗi ngày app tự giữ một bản sao dữ liệu: 7 ngày gần nhất trên máy này và 30 ngày gần nhất trên tài khoản Claude của bạn. Nếu dữ liệu bị sai hoặc mất, chọn một bản rồi bấm <b>Khôi phục</b> hai lần. Trước khi khôi phục, app giữ lại bản đang có để bạn quay lại được.</p>
+ <div id="abk-list" class="abk"></div><p class="st" id="abk-msg" style="margin:8px 0 0"></p></div>
  <div class="card" style="max-width:760px;margin-top:16px" id="impc"><h2 style="margin-bottom:6px">Nhập từ Excel</h2>
  <p style="margin-top:0">Chọn file Excel (.xlsx) hoặc .csv có các cột: <b>Ngày</b>, <b>Loại</b> (Thu/Chi), <b>Nhóm</b>, <b>Hạng mục con</b>, <b>Số tiền</b>, <b>Ghi chú</b>. Dòng đầu là tên cột; thứ tự cột không quan trọng. Nhóm, hạng mục con chưa có sẽ được tạo thêm.</p>
  <label class="btn pri" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;width:auto" data-net-x>Chọn file Excel hoặc CSV<input type="file" id="imp-f" accept=".xlsx,.xls,.csv,.txt" style="display:none"></label>
@@ -734,8 +740,8 @@ function rNo(){const T=totals(),t=today();let m=0;for(const d of S.debts){const 
   <div class="prog"><i style="width:${pc}%"></i></div><div class="meta"><span>Gốc ban đầu <b>${sh(d.amt)}</b></span><span>Đã trả gốc <b>${sh(paidG(d))} (${Math.round(pc)}%)</b></span>${+d.rate?`<span>Lãi <b>${(+d.rate).toLocaleString('vi-VN')}%/năm</b></span>`:''}${+d.months?`<span>Kỳ hạn <b>${d.months} tháng, ${esc(DM[d.m]||'')}</b></span>`:''}${n&&(n.due||n.lai)?`<span>${n.due?'Kỳ '+n.k+' ngày <b>'+dmy(n.due)+'</b>: ':'Lãi tháng này khoảng '}<b>${n.due?sh(n.g+n.lai)+' (gốc '+sh(n.g)+', lãi '+sh(n.lai)+')':sh(n.lai)}</b></span>`:n?'<span>Không có lịch trả cố định</span>':'<span><b class="pos">Đã tất toán</b></span>'}</div>
   <div class="act" style="margin-top:6px;flex-wrap:wrap">${r>0?`<button class="btn sm" data-pd="${esc(d.id)}">${d.dir==='lend'?'Ghi nhận thu':'Ghi trả'}</button>`:''}<button class="ib" data-ed="${esc(d.id)}">Sửa</button><button class="ib" data-dd="${esc(d.id)}">Xóa</button></div>
   ${(d.pays||[]).length?`<details><summary>Lịch sử ${d.pays.length} lần ${d.dir==='lend'?'thu':'trả'}</summary>${d.pays.slice().reverse().map((p,j)=>`<div class="tx"><span>${dmy(p.d)}<small>Gốc ${full(p.g)}, lãi ${full(p.l||0)}</small></span><b class="num">${full((+p.g||0)+(+p.l||0))}</b><span class="act"><button class="ib" data-dp="${esc(d.id)}|${d.pays.length-1-j}">Xóa</button></span></div>`).join('')}</details>`:''}</div>`}).join(''):'<div class="empty">Chưa có khoản nợ nào. Bấm <b>Thêm khoản nợ</b> để ghi khoản vay, thẻ tín dụng, trả góp hoặc tiền cho người khác vay.</div>'}
-function renderAll(){$('sample').hidden=!!(S.assets.length||S.debts.length||Object.keys(S.tx).some(m=>(S.tx[m]||[]).length));rTong();rThu();rDau();rNo();if(view==='bao-cao')rBao();else if(view==='khuyen-nghi')rKn();else if(view==='bang-tinh'&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.bk))rBt();if(E&&!$('dlg').innerHTML)rSheet();const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.bc))rBudF()}
-function route(){$('dlg').innerHTML='';closeEntry();scrollTo(0,0);const h=location.hash.slice(1);const btm=h.match(/^bang-tinh(?:\/(\d))?$/);if(btm)btSel=btm[1]?Math.min(7,Math.max(0,+btm[1]-1)):-1;view=btm?'bang-tinh':['tong-quan','thu-chi','bao-cao','khuyen-nghi','dau-tu','no','sao-luu'].includes(h)?h:'tong-quan';for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===view);for(const s of document.querySelectorAll('section'))s.hidden=s.id!=='v-'+view;if(view==='bao-cao')rBao();else if(view==='khuyen-nghi')rKn();else if(view==='bang-tinh')rBt()}
+function renderAll(){$('sample').hidden=waitAcct||!!(S.assets.length||S.debts.length||Object.keys(S.tx).some(m=>(S.tx[m]||[]).length));wUI();rTong();rThu();rDau();rNo();if(view==='bao-cao')rBao();else if(view==='khuyen-nghi')rKn();else if(view==='bang-tinh'&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.bk))rBt();if(E&&!$('dlg').innerHTML)rSheet();const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.bc))rBudF()}
+function route(){$('dlg').innerHTML='';closeEntry();scrollTo(0,0);const h=location.hash.slice(1);const btm=h.match(/^bang-tinh(?:\/(\d))?$/);if(btm)btSel=btm[1]?Math.min(7,Math.max(0,+btm[1]-1)):-1;view=btm?'bang-tinh':['tong-quan','thu-chi','bao-cao','khuyen-nghi','dau-tu','no','sao-luu'].includes(h)?h:'tong-quan';for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===view);for(const s of document.querySelectorAll('section'))s.hidden=s.id!=='v-'+view;if(view==='sao-luu'){abkA=null;rBkList()}if(view==='bao-cao')rBao();else if(view==='khuyen-nghi')rKn();else if(view==='bang-tinh')rBt()}
 /* ---------- hộp thoại ---------- */
 function dlg(title,body,onOk,okTxt){$('dlg').innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><form class="f" id="dl-f">${body}<div class="calc" id="dl-calc"></div></form><div class="st neg" id="dl-err"></div><div class="dbtn"><button class="btn" id="dl-x">Hủy</button><button class="btn pri" id="dl-ok">${esc(okTxt||'Lưu')}</button></div></div></div>`;
  const close=()=>{$('dlg').innerHTML=''};$('dl-x').onclick=close;$('dlg').querySelector('.ov').onclick=e=>{if(e.target.classList.contains('ov'))close()};const ok=()=>{const e=onOk();if(e)$('dl-err').textContent=e;else close()};$('dl-ok').onclick=ok;$('dl-f').onsubmit=e=>{e.preventDefault();ok()};const f=$('dl-f').querySelector('input,select');if(f)f.focus()}
@@ -781,7 +787,7 @@ function payDlg(d){const n=nextPay(d)||{g:0,lai:0},own=d.dir!=='lend';
   mut(()=>{d.pays=(d.pays||[]).concat({d:dt,g,l});if($('p-tx').checked)addTx({id:uid(),k:own?'chi':'thu',a:g+l,c:own?'Trả nợ':'Khác',d:dt,n:(own?'Trả ':'Thu nợ ')+d.name,ts:Date.now()})},'debts');toast('Đã ghi '+full(g+l))},'Ghi lại')}
 /* ---------- lưu trữ ---------- */
 const LS='tccn-v1';let db=null,col=null,dirty=new Set((()=>{try{const v=JSON.parse(localStorage.getItem('tccn-dirty')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch(e){return[]}})()),busy=false,tmr=0,snapStr='',lt=0;
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function lsSave(){const j=JSON.stringify(S);try{localStorage.setItem(LS,j)}catch(e){try{localStorage.removeItem('tccn-bk');localStorage.setItem(LS,j)}catch(x){}}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object'){S=clean(v);return true}}catch(e){}return false}
 function clean(v){const o={cfg:{bud:{}},assets:[],debts:[],tx:{}};if(v.cfg&&+v.cfg.mig>0)o.cfg.mig=+v.cfg.mig;if(v.cfg&&Array.isArray(v.cfg.bigx))o.cfg.bigx=v.cfg.bigx.filter(x=>typeof x==='string');if(v.cfg&&Array.isArray(v.cfg.fix))o.cfg.fix=v.cfg.fix.filter(x=>typeof x==='string');if(v.cfg&&v.cfg.fixa&&typeof v.cfg.fixa==='object'){o.cfg.fixa={};for(const k in v.cfg.fixa){const n=+v.cfg.fixa[k];if(n>0)o.cfg.fixa[k]=n}}if(v.cfg&&v.cfg.bud&&typeof v.cfg.bud==='object')for(const k in v.cfg.bud){const n=+v.cfg.bud[k];if(n>0)o.cfg.bud[k]=n}
  /* v2.17: số đã nhập trong Bảng tính */if(v.cfg&&v.cfg.calc&&typeof v.cfg.calc==='object'){const c={};for(const k in v.cfg.calc){const x=v.cfg.calc[k];if(!/^c[0-7]$/.test(k)||!x||typeof x!=='object')continue;const y={};for(const f in x)if(/^[a-z0-9]{1,4}$/.test(f)&&typeof x[f]==='string'&&x[f].length<=40)y[f]=x[f];c[k]=y}o.cfg.calc=c}
@@ -792,26 +798,89 @@ function clean(v){const o={cfg:{bud:{}},assets:[],debts:[],tx:{}};if(v.cfg&&+v.c
 let migIds=[];function migrate(o){if((o.cfg.mig||0)>=1)return;const ids=[];for(const m in o.tx){let ch=0;for(const t of o.tx[m])if(t.k==='chi'&&t.c==='Con cái'&&t.s==='Học phí'){t.s='Chu cấp';ch=1}if(ch)ids.push('tx-'+m)}
  const cc=o.cfg.cats;if(cc){const g=cc.chi.find(x=>x.n==='Con cái');if(g&&!g.s.includes('Chu cấp')){const i=g.s.indexOf('Học phí');g.s.splice(i<0?g.s.length:i,0,'Chu cấp')}}o.cfg.mig=1;ids.push('cfg');migIds=ids}
 function migMark(){if(!migIds.length)return;const ids=migIds;migIds=[];for(const id of ids)mark(id)}
-function setStatus(s){$('status').textContent=s}
-/* v2.9.1: danh sách mục chưa đồng bộ được lưu cả trên máy, để tắt app trước khi kịp lưu lên tài khoản thì lần mở sau vẫn đẩy lên, không bị bản trên máy chủ ghi đè */
-let infl=null,unconf=false;/* v2.17.1: unconf = máy này chưa có dữ liệu và chưa nhận được dữ liệu tài khoản; lúc này không được đẩy gì lên tài khoản (nhớ cả khi tắt app) */function setUnc(v){unconf=!!v;try{v?localStorage.setItem('tccn-unconf','1'):localStorage.removeItem('tccn-unconf')}catch(e){}}function saveDirty(){try{localStorage.setItem('tccn-dirty',JSON.stringify([...new Set([...dirty,...(infl?[infl]:[])])]))}catch(e){}}
+const VER='2.18';function setStatus(s){$('status').textContent='Bản '+VER+' · '+s}
+/* v2.18: CHỐNG MẤT DỮ LIỆU
+ - Không ghi gì lên tài khoản trước khi nhận được bản xác nhận đầu tiên của máy chủ.
+ - Máy chưa có dữ liệu không nạp dữ liệu mẫu, chỉ chờ dữ liệu tài khoản.
+ - Mỗi lần ghi: đọc lại bản trên máy chủ, gộp 3 chiều theo từng khoản (base = bản máy chủ đã xác nhận lần cuối trên máy này).
+   Chỉ xóa một khoản khi máy này đã thấy khoản đó trên máy chủ rồi tự xóa; máy cũ/máy trống không xóa được gì của máy khác.
+ - Bản trên máy chủ không đọc được hoặc chưa có: không xóa gì. Khoản thuộc dữ liệu mẫu không bao giờ được thêm lại vào tài khoản đã có dữ liệu.
+ - Bản sao tự động mỗi ngày: trên máy (7 ngày) và trên tài khoản (30 ngày). */
+let infl=null,loaded=false,fresh=false,waitAcct=false,slow=false,R={},bkCol=null,lkCol=null,HOLD='t'+Math.random().toString(36).slice(2)+Date.now().toString(36),base=(()=>{try{const v=JSON.parse(localStorage.getItem('tccn-base')||'null');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return{}}})();
+function setUnc(){try{localStorage.removeItem('tccn-unconf')}catch(e){}}
+function saveBase(){try{localStorage.setItem('tccn-base',JSON.stringify(base))}catch(e){}}
+function saveDirty(){try{localStorage.setItem('tccn-dirty',JSON.stringify([...new Set([...dirty,...(infl?[infl]:[])])]))}catch(e){}}
 function mark(id){if(!LOCAL){dirty.add(id);saveDirty()}lsSave();clearTimeout(tmr);tmr=setTimeout(flush,400)}
 function docBody(id){return id==='cfg'?{cfg:S.cfg}:id==='port'?{assets:S.assets}:id==='debts'?{list:S.debts}:{list:S.tx[id.slice(3)]||[]}}
-async function flush(){if(!col||busy||unconf)return;if(!online){setStatus(offStatus());return}busy=true;setStatus('Đang lưu…');let err=null;
- while(dirty.size){const id=[...dirty][0];dirty.delete(id);infl=id;try{await col.doc(id).set(docBody(id))}catch(e){err=e;dirty.add(id);infl=null;break}infl=null}saveDirty();
- busy=false;if(err&&!online){setStatus(offStatus());return}if(err){setStatus(err.code==='quota_exceeded'?'Hết dung lượng lưu trên máy chủ':'Chưa lưu được lên máy chủ, sẽ thử lại');tmr=setTimeout(flush,5000)}else setStatus('Đã lưu')}
+const cp=x=>x===undefined?x:JSON.parse(JSON.stringify(x)),isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const stab=v=>JSON.stringify(v,(k,x)=>isO(x)?Object.keys(x).sort().reduce((o,kk)=>(o[kk]=x[kk],o),{}):x);
+const eqv=(a,b)=>a===b||(a!==undefined&&b!==undefined&&stab(a)===stab(b));
+const isMain=id=>id==='cfg'||id==='port'||id==='debts'||/^tx-\d{4}-\d\d$/.test(id);
+const hasData=o=>!!(o&&(o.assets.length||o.debts.length||Object.keys(o.tx).some(m=>(o.tx[m]||[]).length)));
+let PREIDS=null;function preIds(){if(!PREIDS){PREIDS=new Set();const pt=(window.PRE&&window.PRE.tx)||{};for(const m in pt)for(const t of pt[m])if(t&&t.id!=null)PREIDS.add(t.id)}return PREIDS}
+function m3(b,l,r,nb,dp){if(eqv(l,r))return l;if(eqv(l,b))return r;if(eqv(r,b))return l;
+ if(dp>0&&isO(l)&&isO(r)){const o={},bb=isO(b)?b:undefined;for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const v=m3(bb?bb[k]:undefined,l[k],r[k],nb||!bb,dp-1);if(v!==undefined)o[k]=v}return o}
+ return nb?r:l}
+function mL(B,L,R0,nb,pre){const key=t=>t&&t.id!=null?'i'+t.id:'j'+stab(t),mb=new Map(),ml=new Map(),mr=new Map();for(const t of B||[])mb.set(key(t),t);for(const t of L||[])ml.set(key(t),t);for(const t of R0||[])mr.set(key(t),t);
+ const out=[],seen=new Set(),one=k=>{if(seen.has(k))return;seen.add(k);const b=mb.get(k),l=ml.get(k),r=mr.get(k);let v=m3(b,l,r,nb,0);if(v!==undefined&&r===undefined&&b===undefined&&pre&&l&&pre.has(l.id))v=undefined;if(v!==undefined)out.push(v)};
+ for(const k of mr.keys())one(k);for(const k of ml.keys())one(k);return out}
+function mDoc(id,B,L,R0){L=L||{};if(!isO(R0))return L;const nb=!isO(B);
+ if(id==='cfg'){const c=m3(nb?undefined:B.cfg,L.cfg,R0.cfg,nb,3);return{cfg:isO(c)?c:(L.cfg||{bud:{}})}}
+ const k=id==='port'?'assets':'list';return{[k]:mL(nb?undefined:B[k],L[k],R0[k],nb,id.startsWith('tx-')?preIds():null)}}
+function setPart(id,v){v=v||{};if(id==='cfg'){if(isO(v.cfg))S.cfg=v.cfg}else if(id==='port')S.assets=Array.isArray(v.assets)?v.assets:[];else if(id==='debts')S.debts=Array.isArray(v.list)?v.list:[];else S.tx[id.slice(3)]=Array.isArray(v.list)?v.list:[]}
+function hasPart(id){return id==='cfg'?true:id==='port'?S.assets.length>0:id==='debts'?S.debts.length>0:(S.tx[id.slice(3)]||[]).length>0}
+function reRender(){const s=JSON.stringify(S)+sample;if(s!==snapStr){snapStr=s;lsSave();const a=document.activeElement;if(!(a&&a.matches('input,textarea,select')))renderAll()}}
+/* khóa ngắn theo từng mục để hai máy không ghi chồng lên nhau cùng lúc */
+async function lockDoc(id){if(!lkCol)return;const ref=lkCol.doc(id);if(typeof ref.acquire!=='function')return;for(let i=0;i<8;i++){let r;try{r=await ref.acquire({holder:HOLD,ttlMs:5000})}catch(e){if(e&&/capability_removed|capability_disabled|invalid_argument|transform_error|not_granted/.test(e.code||''))return;throw e}
+ if(r&&r.acquired)return;const w=Math.min(5000,Math.max(200,(Date.parse(r&&r.expiresAt)||0)-Date.now()+150));await new Promise(z=>setTimeout(z,w))}throw{code:'busy'}}
+async function pushDoc(id){await lockDoc(id);const L0=cp(docBody(id));let rv;const g=await col.doc(id).get();
+ if(g.metadata&&g.metadata.fromCache){if(!(id in R))throw{code:'nocheck'};rv=cp(R[id])}else rv=g.exists?cp(g.data()):null;if(!rv&&isO(R[id]))rv=cp(R[id]);
+ const M=mDoc(id,base[id],L0,rv);if(!(rv&&eqv(M,rv)))await col.doc(id).set(cp(M));
+ R[id]=cp(M);base[id]=cp(M);saveBase();const cur=cp(docBody(id));
+ if(eqv(cur,L0))setPart(id,cp(M));else{setPart(id,cp(mDoc(id,L0,cur,M)));dirty.add(id)}S=clean(S)}
+async function flush(){if(!col||busy||!loaded)return;if(!online){setStatus(offStatus());return}busy=true;setStatus('Đang lưu…');let err=null;
+ while(dirty.size){const id=[...dirty][0];dirty.delete(id);infl=id;try{await pushDoc(id)}catch(e){err=e;dirty.add(id);infl=null;break}infl=null}saveDirty();
+ busy=false;reRender();if(err&&!online){setStatus(offStatus());return}if(err){setStatus(err.code==='quota_exceeded'?'Hết dung lượng lưu trên máy chủ':'Chưa lưu được lên máy chủ, sẽ thử lại');tmr=setTimeout(flush,5000)}else{setStatus('Đã lưu vào tài khoản của bạn');autoBk()}}
 function clearSample(){if(!sample)return;sample=false;S={cfg:{bud:{}},assets:[],debts:[],tx:{}};try{localStorage.removeItem(LS+'-s')}catch(e){}}
 let undo=null;
 function mut(fn,...ids){if(sample){clearSample();toast('Đã bỏ dữ liệu mẫu, bắt đầu sổ của bạn')}const before=JSON.stringify(S);fn();undo={s:before,ids:allIds()};for(const id of ids)if(id)mark(id);renderAll()}
 function allIds(){return['cfg','port','debts',...Object.keys(S.tx).map(m=>'tx-'+m)]}
 function addTx(t){const m=t.d.slice(0,7);(S.tx[m]=S.tx[m]||[]).push(t);mark('tx-'+m)}
 function toast(msg,u){const el=$('toast');el.innerHTML=`<div class="toast"><span>${esc(msg)}</span>${u?'<button id="t-u">Hoàn tác</button>':''}</div>`;if(u)$('t-u').onclick=()=>{if(!undo)return;const ms=new Set([...Object.keys(S.tx)]);S=clean(JSON.parse(undo.s));for(const m of Object.keys(S.tx))ms.add(m);for(const id of['cfg','port','debts',...[...ms].map(m=>'tx-'+m)])mark(id);undo=null;renderAll();if($('dlg').querySelector('[data-ex]'))rEd();el.innerHTML=''};clearTimeout(toast.t);toast.t=setTimeout(()=>el.innerHTML='',u?7000:3000)}
-function apply(snap){clearTimeout(lt);let any=false,ex=null;if(unconf&&!snap.metadata.fromCache&&snap.docs.length){ex={};const P=new Set(),pt=(window.PRE&&window.PRE.tx)||{};for(const m in pt)for(const t of pt[m])P.add(t.id);for(const id of[...dirty])if(/^tx-\d{4}-\d\d$/.test(id)){const m=id.slice(3),x=(S.tx[m]||[]).filter(t=>t&&!P.has(t.id));if(x.length)ex[m]=x}dirty.clear();saveDirty()}const nx=sample?{cfg:{bud:{}},assets:[],debts:[],tx:{}}:{cfg:S.cfg,assets:S.assets,debts:S.debts,tx:{}};for(const m in S.tx)if(dirty.has('tx-'+m))nx.tx[m]=S.tx[m];
- for(const d of snap.docs){any=true;if(dirty.has(d.id))continue;const v=d.data()||{};if(d.id==='cfg'&&v.cfg)nx.cfg=v.cfg;else if(d.id==='port')nx.assets=v.assets;else if(d.id==='debts')nx.debts=v.list;else if(/^tx-\d{4}-\d\d$/.test(d.id))nx.tx[d.id.slice(3)]=v.list}
- if(any){if(sample)sample=false;S=clean(nx);if(ex){for(const m in ex){const L=S.tx[m]=S.tx[m]||[],h=new Set(L.map(t=>t.id));for(const t of ex[m])if(!h.has(t.id))L.push(t);dirty.add('tx-'+m)}saveDirty()}migMark()}else if(!snap.metadata.fromCache&&!sample&&(S.assets.length||S.debts.length||Object.keys(S.tx).length)){for(const id of allIds())dirty.add(id);saveDirty();flush()}
- if(!snap.metadata.fromCache&&unconf)setUnc(false);if(!snap.metadata.fromCache&&!busy&&!dirty.size)setStatus('Đã đồng bộ, lưu riêng cho tài khoản của bạn');if(!any&&!sample&&!S.assets.length&&!S.debts.length&&!Object.keys(S.tx).length)loadSample();
- const s=JSON.stringify(S)+sample;if(s!==snapStr){snapStr=s;if(!sample)lsSave();const a=document.activeElement;if(!(a&&a.matches('input,textarea,select')))renderAll()}}
+function apply(snap){const conf=!(snap.metadata&&snap.metadata.fromCache);if(conf)clearTimeout(lt);let n=0;
+ for(const d of snap.docs){if(!isMain(d.id))continue;n++;const v=d.data()||{};
+  const dt=dirty.has(d.id)||infl===d.id;if(conf){R[d.id]=cp(v);if(!dt){base[d.id]=cp(v);setPart(d.id,cp(v))}}
+  else if(!dt&&!(d.id in base)&&(fresh||!hasPart(d.id)))setPart(d.id,cp(v))}
+ S=clean(S);
+ if(conf){saveBase();if(!loaded){loaded=true;fresh=false;waitAcct=false;slow=false;setUnc();
+   if(!n){if(hasData(S)){for(const id of allIds())dirty.add(id);saveDirty()}else loadSample()}
+   migMark();wUI()}
+  if(!busy&&!dirty.size)setStatus('Đã đồng bộ, lưu riêng cho tài khoản của bạn')}
+ reRender();if(conf){if(dirty.size)flush();else autoBk()}}
 function loadSample(nm){sample=false;if(window.PRE){S=clean(JSON.parse(JSON.stringify(window.PRE)));if(!nm)for(const id of allIds())mark(id);const ms=Object.keys(S.tx).sort();if(ms.length)mon=ms[ms.length-1];if(!nm)lsSave()}renderAll()}
+function wUI(){const w=$('wait');if(!w)return;w.hidden=!waitAcct;if(waitAcct)$('wait-t').innerHTML=(slow||!online)?'<b>Cần kết nối mạng để tải dữ liệu tài khoản.</b> Máy này chưa có dữ liệu. Khoản bạn ghi bây giờ vẫn được giữ và sẽ tự gộp vào khi có mạng.':'<b>Đang tải dữ liệu từ tài khoản Claude…</b> Máy này chưa có dữ liệu. Khoản bạn ghi bây giờ vẫn được giữ và sẽ gộp vào dữ liệu tài khoản.'}
+/* ---------- bản sao tự động (v2.18) ---------- */
+const BKL='tccn-bk';
+function lbkGet(){try{const a=JSON.parse(localStorage.getItem(BKL)||'[]');return Array.isArray(a)?a.filter(e=>e&&isO(e.s)&&e.t):[]}catch(e){return[]}}
+function localBk(tag){if(!hasData(S))return;const d=today();let a=lbkGet();if(!tag&&a.some(e=>!e.g&&e.d===d))return;a.unshift({t:Date.now(),d,g:tag||'',s:cp(S)});
+ a=[...a.filter(e=>!e.g).slice(0,7),...a.filter(e=>e.g).slice(0,3)].sort((x,y)=>y.t-x.t);
+ while(a.length){try{localStorage.setItem(BKL,JSON.stringify(a));return}catch(e){a.pop()}}try{localStorage.removeItem(BKL)}catch(e){}}
+let abkBusy=false;
+async function acctBk(){if(!bkCol||!online||!loaded||dirty.size||abkBusy||!hasData(S))return;const d=today();try{if(localStorage.getItem('tccn-bkd')===d)return}catch(e){}
+ abkBusy=true;try{const g=await bkCol.doc(d).get();if(!g.exists){const docs={};for(const id of allIds())docs[id]=docBody(id);const body=cp({t:Date.now(),v:VER,docs});if(JSON.stringify(body).length<240000)await bkCol.doc(d).set(body)}
+  try{localStorage.setItem('tccn-bkd',d)}catch(e){}
+  const q=await bkCol.get();const ids=q.docs.map(x=>x.id).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).sort().reverse();for(const id of ids.slice(30))await bkCol.doc(id).delete();abkA=null}catch(e){}abkBusy=false}
+function autoBk(){localBk();acctBk()}
+let abkA=null,abkLd=false,abkArm='',abkTm=0;
+const fmtT=t=>{const d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const nTx=o=>Object.keys(o.tx||{}).reduce((n,m)=>n+((o.tx[m]||[]).length),0);
+function fromDocs(D){const o={cfg:(D.cfg&&D.cfg.cfg)||{bud:{}},assets:(D.port&&D.port.assets)||[],debts:(D.debts&&D.debts.list)||[],tx:{}};for(const k in D)if(/^tx-\d{4}-\d\d$/.test(k))o.tx[k.slice(3)]=(D[k]&&D[k].list)||[];return o}
+function abkRows(){const rows=lbkGet().map((e,i)=>({k:'l'+i,t:e.t,src:'Trên máy này'+(e.g?' · '+e.g:''),n:nTx(e.s)}));if(abkA)for(const e of abkA)rows.push({k:'a'+e.id,t:e.t,src:'Trên tài khoản',n:e.n});return rows.sort((a,b)=>b.t-a.t)}
+async function rBkList(){const box=$('abk-list');if(!box)return;const rows=abkRows();
+ box.innerHTML=rows.length?rows.map(r=>`<div class="abk-r"><div><b>${esc(fmtT(r.t))}</b><small>${esc(r.src)} · ${r.n} khoản ghi</small></div><button class="btn sm" data-rb="${esc(r.k)}">${abkArm===r.k?'Bấm lần nữa để khôi phục':'Khôi phục'}</button></div>`).join(''):'<p class="st" style="margin:0">Chưa có bản sao tự động nào. App tạo bản đầu tiên sau khi đồng bộ xong.</p>';
+ $('abk-msg').textContent=!bkCol?(LOCAL?'Bản này chỉ giữ bản sao trên máy này.':''):!online?'Cần kết nối mạng để xem bản sao trên tài khoản.':abkLd?'Đang tải bản sao trên tài khoản…':'';
+ if(bkCol&&online&&!abkA&&!abkLd){abkLd=true;try{const q=await bkCol.get();abkA=q.docs.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)).map(x=>{const v=x.data()||{},o=fromDocs(v.docs||{});return{id:x.id,t:+v.t||Date.parse(x.id),n:nTx(o),o}})}catch(e){abkA=null;abkLd=false;$('abk-msg').textContent='Chưa tải được bản sao trên tài khoản.';return}abkLd=false;rBkList()}}
+function restoreTo(v,lab){localBk('trước khi khôi phục');const old=new Set(allIds());mut(()=>{S=clean(cp(v))});for(const id of[...old,...allIds()])mark(id);toast('Đã khôi phục bản sao '+lab,1)}
 /* ---------- sự kiện ---------- */
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='fab'){openEntry();return}location.hash=b.dataset.v};addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('dlg').innerHTML){$('dlg').innerHTML='';if(E)rSheet()}else if(E){if(pgv==='p'){pgv='f';rSheet()}else closeEntry()}});
@@ -842,14 +911,17 @@ $('as-add').onclick=()=>asDlg();$('d-add').onclick=()=>dDlg();
 $('bud-f').addEventListener('change',e=>{const c=e.target.dataset.bc;if(!c)return;const v=money(e.target.value);mut(()=>{S.cfg.bud=S.cfg.bud||{};if(v>0)S.cfg.bud[c]=v;else delete S.cfg.bud[c]},'cfg');rBudF();toast('Đã lưu hạn mức '+c)});
 
 $('bk-copy').onclick=()=>{const s=JSON.stringify({app:'tai-chinh-ca-nhan',v:1,ngay:today(),data:S});navigator.clipboard.writeText(s).then(()=>toast('Đã chép dữ liệu, hãy dán vào nơi bạn muốn giữ'),()=>{$('bk-in').value=s;$('bk-msg').textContent='Không chép tự động được. Bản sao lưu đã đặt trong ô trên, hãy chọn hết và chép tay.'})};
+$('abk-list').addEventListener('click',e=>{const b=e.target.closest('button[data-rb]');if(!b)return;const k=b.dataset.rb;if(abkArm!==k){abkArm=k;clearTimeout(abkTm);abkTm=setTimeout(()=>{abkArm='';rBkList()},5000);rBkList();return}abkArm='';clearTimeout(abkTm);
+ let v=null,lab='';if(k[0]==='l'){const e2=lbkGet()[+k.slice(1)];if(e2){v=e2.s;lab=fmtT(e2.t)}}else if(abkA){const e2=abkA.find(x=>'a'+x.id===k);if(e2){v=e2.o;lab=fmtT(e2.t)}}
+ if(!v){$('abk-msg').textContent='Không tìm thấy bản sao này, hãy mở lại mục Sao lưu.';return}restoreTo(v,lab);rBkList()});
 let bkArm=0;$('bk-load').onclick=()=>{let v;try{v=JSON.parse($('bk-in').value);v=v.data||v}catch(e){$('bk-msg').textContent='Bản dán vào không đúng định dạng.';return}
- if(Date.now()-bkArm>5000){bkArm=Date.now();$('bk-msg').textContent='Bấm Khôi phục thêm lần nữa để xác nhận thay dữ liệu hiện tại.';return}bkArm=0;const old=new Set(allIds());mut(()=>{S=clean(v)});for(const id of[...old,...allIds()])mark(id);$('bk-msg').textContent='Đã khôi phục.';toast('Đã khôi phục dữ liệu',1)};
+ if(Date.now()-bkArm>5000){bkArm=Date.now();$('bk-msg').textContent='Bấm Khôi phục thêm lần nữa để xác nhận thay dữ liệu hiện tại.';return}bkArm=0;localBk('trước khi khôi phục');const old=new Set(allIds());mut(()=>{S=clean(v)});for(const id of[...old,...allIds()])mark(id);$('bk-msg').textContent='Đã khôi phục.';toast('Đã khôi phục dữ liệu',1)};
 
 /* ---------- ngoại tuyến ---------- */
 const OFF=false,ONLINE_URL='https://claude.ai/artifact/FXZ1btG2SkLZZSq9PivkgM';
 let online=navigator.onLine!==false;
 const offStatus=()=>LOCAL?'Ngoại tuyến · dữ liệu lưu trên máy này':OFF?'Bản offline · dữ liệu lưu trên máy này':'Ngoại tuyến · đã lưu trên máy này'+(dirty.size?', '+dirty.size+' mục chờ đồng bộ':'');
-function netUI(){const off=OFF||!online;document.body.classList.toggle('isoff',off);const ob=$('offbar');ob.hidden=!off;ob.classList.toggle('f',OFF);
+function netUI(){wUI();const off=OFF||!online;document.body.classList.toggle('isoff',off);const ob=$('offbar');ob.hidden=!off;ob.classList.toggle('f',OFF);
  $('offtxt').innerHTML=OFF?'<b>Bạn đang dùng bản offline</b><span>Chạy không cần Internet; dữ liệu lưu trong trình duyệt của máy này. Muốn đưa dữ liệu lên tài khoản để xem trên máy khác: vào Sao lưu › Chép dữ liệu, rồi Gộp vào bản trực tuyến.</span>':'<b>Bạn đang ngoại tuyến (không có mạng)</b><span>Vẫn ghi chép, xem báo cáo, đầu tư, nợ bình thường. '+(LOCAL?'Dữ liệu lưu trên máy này.':'Dữ liệu lưu trên máy này và tự đồng bộ khi có mạng lại.')+' Phần cần mạng có ghi chú “cần mạng”.</span>';
  $('net-st').textContent=LOCAL?(online?'Đang có mạng · dữ liệu lưu trên máy này':'Đang ngoại tuyến · dữ liệu vẫn lưu trên máy này'):OFF?'Bản offline: không cần Internet, không tự đồng bộ':online?'Đang có mạng, dữ liệu tự đồng bộ lên tài khoản':'Đang ngoại tuyến, dữ liệu lưu trên máy này và chờ đồng bộ';
  if(!col||OFF||!online)setStatus(off?offStatus():'Dữ liệu lưu trên máy này')}
@@ -1303,11 +1375,11 @@ $('v-bang-tinh').addEventListener('click',e=>{const t=e.target.closest('button')
 $('v-bang-tinh').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.bk;if(!k||btSel<0)return;btSave(btSel,k,e.target.value);btPv(btSel);btOut()});
 $('bt-items').innerHTML=BTD.map((d,i)=>`<button class="bt-it" data-bt="${i}"><span class="ti" style="--tc:${d.tc}">${d.ic}</span><span><b>${esc(d.n)}</b><small>${esc(d.ds)}</small></span><span class="go">›</span></button>`).join('');
 
-route();if(!lsLoad()){setUnc(!LOCAL);loadSample(unconf)}else{try{if(!LOCAL&&localStorage.getItem('tccn-unconf'))unconf=true}catch(e){}migMark()}rBudF();renderAll();setStatus('Đang lưu trên trình duyệt này');netUI();if(LOCAL)movedChk();
+route();setUnc();if(!lsLoad()){if(LOCAL)loadSample();else{fresh=true;waitAcct=true}}else migMark();rBudF();renderAll();setStatus(LOCAL?'Đang lưu trên trình duyệt này':fresh?'Đang tải dữ liệu từ tài khoản…':'Đang mở dữ liệu trên máy này, chờ đồng bộ…');netUI();if(LOCAL){movedChk();localBk()}
 try{if(localStorage.getItem('tccn-upd')){localStorage.removeItem('tccn-upd');setTimeout(()=>{toast('Tài chính cá nhân đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').innerHTML='',8000)},300)}}catch(e){}
-(async()=>{try{if(OFF||!window.claude||!window.claude.use){setUnc(false);setStatus(OFF||!online?offStatus():'Dữ liệu lưu trên máy này');return}db=await window.claude.use('db');const u=await window.claude.use('user');const id=u?await u.id():null;
- if(!db||!id){setUnc(false);setStatus('Chỉ lưu trên trình duyệt này (chưa đăng nhập Claude)');return}col=db.collection('data/users/'+id);setStatus('Đang tải…');lt=setTimeout(()=>setStatus('Chưa kết nối được máy chủ, đang ghi tạm trên máy này'),10000);
- col.onSnapshot(s=>{apply(s);rBudF();if(dirty.size)flush()},()=>{clearTimeout(lt);setStatus('Mất kết nối máy chủ, đang ghi tạm trên máy này')})}catch(e){setStatus('Dữ liệu lưu trên máy này')}})();
+(async()=>{try{const noAcct=()=>{if(fresh&&!hasData(S))loadSample(true);fresh=false;waitAcct=false;renderAll()};if(OFF||!window.claude||!window.claude.use){noAcct();setStatus(OFF||!online?offStatus():'Dữ liệu lưu trên máy này');return}db=await window.claude.use('db');const u=await window.claude.use('user');const id=u?await u.id():null;
+ if(!db||!id){noAcct();setStatus('Chỉ lưu trên trình duyệt này (chưa đăng nhập Claude)');return}col=db.collection('data/users/'+id);try{bkCol=db.doc('data/users/'+id+'/sao-luu').collection('ngay');lkCol=db.doc('data/users/'+id+'/khoa').collection('k')}catch(e){bkCol=null;lkCol=null}setStatus(fresh?'Đang tải dữ liệu từ tài khoản…':'Đang tải…');lt=setTimeout(()=>{slow=true;wUI();setStatus(fresh?'Chưa tải được dữ liệu tài khoản (cần mạng)':'Chưa kết nối được máy chủ, đang ghi tạm trên máy này')},10000);
+ col.onSnapshot(s=>{apply(s);rBudF();if(dirty.size)flush()},()=>{clearTimeout(lt);setStatus('Mất kết nối máy chủ, đang ghi tạm trên máy này')})}catch(e){if(!col)noAcct();setStatus('Dữ liệu lưu trên máy này')}})();
 function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,256,256);gr.addColorStop(0,'#2f6bff');gr.addColorStop(1,'#6a95ff');g.fillStyle=gr;g.fillRect(0,0,256,256);g.lineWidth=40;let a0=-Math.PI/2;[[.4,'#ffffff'],[.25,'#ffd34d'],[.2,'#ff8a5b'],[.15,'#9ee6c8']].forEach(([f,c])=>{g.strokeStyle=c;g.beginPath();g.arc(128,128,70,a0+.06,a0+f*2*Math.PI-.06);g.stroke();a0+=f*2*Math.PI});return c.toDataURL('image/png')}
 (async()=>{try{if(!window.claude||!window.claude.use)return;const dk=await window.claude.use('desktop');if(!dk)return;
  if(dk.window&&dk.app){dk.app.dock.setIcon(drawIcon()).catch(()=>{});dk.window.setOptions({width:1100,height:840,minWidth:380,minHeight:520}).catch(()=>{});return}
