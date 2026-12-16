@@ -12,7 +12,7 @@ rep('<div class="st" id="status">Bản 2.18 · Đang mở…</div>','<div class=
 rep('Nếu muốn giữ thêm một bản, bấm <b>Chép dữ liệu</b> rồi dán vào ghi chú hoặc email gửi chính mình.</p>',
     'Nếu muốn giữ thêm một bản, bấm <b>Xuất dữ liệu ra file</b> để lưu thành file trên máy, hoặc <b>Chép dữ liệu</b> rồi dán vào ghi chú, email gửi chính mình.</p>')
 rep('<button class="btn pri" id="bk-copy">Chép dữ liệu</button></div>',
-    '<button class="btn pri" id="bk-exp">Xuất dữ liệu ra file</button><label class="btn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;width:auto">Nhập dữ liệu từ file<input type="file" id="bk-imp" accept=".json,.txt,application/json,text/plain" style="display:none"></label><button class="btn" id="bk-copy">Chép dữ liệu</button></div>\n'
+    '<button class="btn pri" id="bk-exp">Xuất dữ liệu ra file</button><label class="btn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;width:auto;font-size:16px;color:inherit">Nhập dữ liệu từ file<input type="file" id="bk-imp" accept=".json,.txt,application/json,text/plain" style="display:none"></label><button class="btn" id="bk-copy">Chép dữ liệu</button></div>\n'
     ' <p class="lab" style="margin:8px 0 0"><b>Xuất dữ liệu ra file</b> lưu cả sổ (thu chi, tài sản, nợ, hạng mục, cài đặt) thành một file .json. <b>Nhập dữ liệu từ file</b> luôn <b>gộp</b> vào dữ liệu đang có: khoản trùng tự bỏ qua, không xóa gì. Dùng để chuyển dữ liệu giữa app trên Claude và bản cài trên máy.</p>')
 rep('<button class="btn" id="moved-copy">Chép dữ liệu máy này</button>',
     '<button class="btn" id="moved-exp">Xuất dữ liệu ra file</button><button class="btn" id="moved-copy">Chép dữ liệu máy này</button>')
